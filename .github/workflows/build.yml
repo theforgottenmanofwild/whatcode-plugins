@@ -1,0 +1,41 @@
+name: Build the plugin lists
+
+# Writes data/ from urls/ and commits it when something changed.
+on:
+  push:
+    branches: [main]
+    paths: ['urls/**', 'config.json', 'lib/**', 'scripts/**']
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node --test
+      - run: node scripts/build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit what changed
+        run: |
+          git add -A data
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Rebuild the plugin lists.'
+          git pull --rebase
+          git push

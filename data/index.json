@@ -1,0 +1,32 @@
+{
+  "count": 0,
+  "entries": [],
+  "format": 1,
+  "permissions": {
+    "app.override": "Replace what the app does",
+    "config.lsp": "Add language servers",
+    "config.snippets": "Add snippets",
+    "config.tasks": "Add project tasks",
+    "editor.edit": "Change open files",
+    "editor.events": "Follow what happens in the editor",
+    "editor.intercept": "Stop or change actions before they happen",
+    "editor.read": "Read open files",
+    "fs.read": "Read files",
+    "fs.write": "Change files",
+    "net.fetch": "Use the internet",
+    "settings.read": "Read the app's settings",
+    "settings.write": "Change the app's settings",
+    "terminal.run": "Run commands",
+    "ui.commands": "Add commands",
+    "ui.keys": "Add key row buttons",
+    "ui.panels": "Add panels and screens",
+    "ui.status": "Add status items",
+    "ui.theme": "Change colors",
+    "ui.webview": "Show web pages"
+  },
+  "search": {
+    "prefixLength": 2,
+    "prefixes": {}
+  },
+  "versions": "versions/"
+}

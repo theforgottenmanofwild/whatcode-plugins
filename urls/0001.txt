@@ -1,0 +1,2 @@
+# One plugin repository on each line, written as https://github.com/owner/name
+# When this file is full (see config.json), add the next one: 0002.txt, 0003.txt and so on.
