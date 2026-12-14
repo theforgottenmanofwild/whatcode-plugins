@@ -10,9 +10,10 @@ import { listData } from '../lib/data.mjs'
 import { Gone, github, Unavailable } from '../lib/github.mjs'
 import { parseManifest } from '../lib/manifest.mjs'
 import { PERMISSIONS } from '../lib/permissions.mjs'
-import { tokenize } from '../lib/tokens.mjs'
+import { prefixOf, tokenize } from '../lib/tokens.mjs'
 import { slugOf } from '../lib/urls.mjs'
 import { latestVersion, mergeVersions } from '../lib/versions.mjs'
+import { makeSample } from '../scripts/sample.mjs'
 
 const manifest = (id, more = {}) =>
   JSON.stringify({ id, name: `Name of ${id}`, version: '1.0.0', api: 1, main: 'main.js', activation: ['onStartup'], ...more })
@@ -189,4 +190,26 @@ const app = fileURLToPath(new URL('../../WhatCode/app/src/main/kotlin/com/whatco
 test('the permissions are the ones of the app', { skip: !existsSync(app) && 'the app is not beside this repository' }, () => {
   const found = [...readFileSync(app, 'utf8').matchAll(/PermissionDef\(\s*"([a-z.]+)",\s*"([^"]+)"/g)].map((m) => [m[1], m[2]])
   assert.deepEqual(found, Object.entries(PERMISSIONS).map(([name, def]) => [name, def.title]))
+})
+
+const appTests = fileURLToPath(new URL('../../WhatCode/app/src/test/resources/registry/', import.meta.url))
+const noApp = !existsSync(appTests) && 'the app is not beside this repository'
+
+test('words are split like the cases the app tests with', { skip: noApp }, () => {
+  const cases = JSON.parse(readFileSync(join(appTests, 'tokens.json'), 'utf8'))
+  assert.ok(cases.length >= 10)
+  for (const { text, tokens, prefixes } of cases) {
+    assert.deepEqual(tokenize(text), tokens, `words of ${JSON.stringify(text)}`)
+    assert.deepEqual(tokenize(text).map(prefixOf), prefixes, `prefixes of ${JSON.stringify(text)}`)
+  }
+})
+
+test('the sample the app reads is what the generator writes now', { skip: noApp }, async () => {
+  const root = mkdtempSync(join(tmpdir(), 'sample-'))
+  await makeSample(root)
+  const made = snapshot(root)
+  for (const [path, text] of made) {
+    assert.equal(readFileSync(join(appTests, 'data', path), 'utf8'), text, `${path} differs. Run: node scripts/sample.mjs ../WhatCode/app/src/test/resources/registry`)
+  }
+  assert.deepEqual(listData(appTests).sort(), made.map(([path]) => path), 'the app has no file the generator does not write')
 })
