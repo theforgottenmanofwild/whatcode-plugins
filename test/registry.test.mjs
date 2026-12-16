@@ -11,7 +11,8 @@ import { Gone, github, Unavailable } from '../lib/github.mjs'
 import { parseManifest } from '../lib/manifest.mjs'
 import { PERMISSIONS } from '../lib/permissions.mjs'
 import { prefixOf, tokenize } from '../lib/tokens.mjs'
-import { slugOf } from '../lib/urls.mjs'
+import { judge } from '../lib/guard.mjs'
+import { openList, rollOver, slugOf } from '../lib/urls.mjs'
 import { latestVersion, mergeVersions } from '../lib/versions.mjs'
 import { makeSample } from '../scripts/sample.mjs'
 
@@ -212,4 +213,27 @@ test('the sample the app reads is what the generator writes now', { skip: noApp 
     assert.equal(readFileSync(join(appTests, 'data', path), 'utf8'), text, `${path} differs. Run: node scripts/sample.mjs ../WhatCode/app/src/test/resources/registry`)
   }
   assert.deepEqual(listData(appTests).sort(), made.map(([path]) => path), 'the app has no file the generator does not write')
+})
+
+test('a full list starts the next one, which is then the only open one', () => {
+  const root = registry(['a/one'], { maxFileEntries: 2 })
+  assert.equal(rollOver(root, { maxFileEntries: 2 }), null)
+  list(root, ['a/one', 'a/two'])
+  assert.equal(rollOver(root, { maxFileEntries: 2 }), '0002.txt')
+  assert.equal(openList(root), '0002.txt')
+  assert.equal(rollOver(root, { maxFileEntries: 2 }), null)
+})
+
+test('a pull request may only add addresses to the end of the newest list', () => {
+  const open = 'urls/0002.txt'
+  const before = '# list\nhttps://github.com/a/one\n'
+  const files = [{ filename: open, status: 'modified' }]
+  const run = (after, more = {}) => judge({ files, open, before, after, ...more })
+  assert.deepEqual(run(`${before}https://github.com/a/two\n`), [])
+  assert.ok(run('# list\nhttps://github.com/a/two\n').length)
+  assert.ok(run(`${before}anything else\n`).length)
+  assert.ok(run(before).length)
+  assert.ok(run(before, { files: [{ filename: 'urls/0001.txt', status: 'modified' }] }).length)
+  assert.ok(run(before, { files: [...files, { filename: 'lib/guard.mjs', status: 'modified' }] }).length)
+  assert.ok(run(before, { files: [{ filename: open, status: 'removed' }] }).length)
 })
