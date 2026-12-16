@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "prefix": "ca",
+  "tokens": {
+    "can": ["com.theforgottenmanofwild.plugin-test"]
+  }
+}

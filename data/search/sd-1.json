@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "prefix": "sd",
+  "tokens": {
+    "sdk": ["com.theforgottenmanofwild.plugin-test"]
+  }
+}

@@ -1,6 +1,8 @@
 {
-  "count": 0,
-  "entries": [],
+  "count": 1,
+  "entries": [
+    {"count":1,"file":"entries/0001.json","first":"com.theforgottenmanofwild.plugin-test"}
+  ],
   "format": 1,
   "permissions": {
     "app.override": "Replace what the app does",
@@ -26,7 +28,7 @@
   },
   "search": {
     "prefixLength": 2,
-    "prefixes": {}
+    "prefixes": {"an":["search/an-1.json"],"ap":["search/ap-1.json"],"ca":["search/ca-1.json"],"co":["search/co-1.json"],"de":["search/de-1.json"],"do":["search/do-1.json"],"ev":["search/ev-1.json"],"ho":["search/ho-1.json"],"in":["search/in-1.json"],"it":["search/it-1.json"],"li":["search/li-1.json"],"lo":["search/lo-1.json"],"of":["search/of-1.json"],"pe":["search/pe-1.json"],"pl":["search/pl-1.json"],"re":["search/re-1.json"],"sd":["search/sd-1.json"],"se":["search/se-1.json"],"te":["search/te-1.json"],"th":["search/th-1.json"],"to":["search/to-1.json"],"us":["search/us-1.json"],"wh":["search/wh-1.json"],"wo":["search/wo-1.json"]}
   },
   "versions": "versions/"
 }

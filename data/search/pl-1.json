@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "prefix": "pl",
+  "tokens": {
+    "plugin": ["com.theforgottenmanofwild.plugin-test"]
+  }
+}

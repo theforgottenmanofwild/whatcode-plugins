@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "prefix": "th",
+  "tokens": {
+    "the": ["com.theforgottenmanofwild.plugin-test"],
+    "theforgottenmanofwild": ["com.theforgottenmanofwild.plugin-test"]
+  }
+}

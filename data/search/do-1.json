@@ -1,0 +1,7 @@
+{
+  "format": 1,
+  "prefix": "do",
+  "tokens": {
+    "do": ["com.theforgottenmanofwild.plugin-test"]
+  }
+}

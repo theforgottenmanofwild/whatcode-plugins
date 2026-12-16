@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "id": "com.theforgottenmanofwild.plugin-test",
+  "repo": "theforgottenmanofwild/plugin-test",
+  "versions": [
+    {"tag":"v0.1.0"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "prefix": "in",
+  "tokens": {
+    "in": ["com.theforgottenmanofwild.plugin-test"],
+    "install": ["com.theforgottenmanofwild.plugin-test"]
+  }
+}
