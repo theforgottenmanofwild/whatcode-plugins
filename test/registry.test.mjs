@@ -9,6 +9,7 @@ import { check } from '../lib/check.mjs'
 import { listData } from '../lib/data.mjs'
 import { Gone, github, Unavailable } from '../lib/github.mjs'
 import { parseManifest } from '../lib/manifest.mjs'
+import { readmeProblem } from '../lib/readme.mjs'
 import { PERMISSIONS } from '../lib/permissions.mjs'
 import { prefixOf, tokenize } from '../lib/tokens.mjs'
 import { judge } from '../lib/guard.mjs'
@@ -236,4 +237,32 @@ test('a pull request may only add addresses to the end of the newest list', () =
   assert.ok(run(before, { files: [{ filename: 'urls/0001.txt', status: 'modified' }] }).length)
   assert.ok(run(before, { files: [...files, { filename: 'lib/guard.mjs', status: 'modified' }] }).length)
   assert.ok(run(before, { files: [{ filename: open, status: 'removed' }] }).length)
+})
+
+test('the README counts the plugins and shows the last five added, newest first', async () => {
+  const many = Object.fromEntries(Array.from({ length: 7 }, (_, i) => [`o/p${i}`, manifest(`com.o.p${i}`, { name: `P${i} | [x]` })]))
+  const root = registry(Object.keys(many))
+  await build(root, client(many))
+  const text = () => readFileSync(join(root, 'README.md'), 'utf8')
+  assert.ok(text().includes('**7** plugins are registered.'))
+  assert.ok(text().includes('## Last 5 added'))
+  const rows = text().split('\n').filter((l) => l.includes('](https://github.com/'))
+  assert.deepEqual(rows.map((r) => r.match(/\[o\/(p\d)\]/)[1]), ['p6', 'p5', 'p4', 'p3', 'p2'])
+  assert.ok(rows[0].includes('P6 \\| \\[x\\]'), 'a name cannot break the table')
+
+  assert.deepEqual(await check(root, client(many)), [])
+  writeFileSync(join(root, 'README.md'), `Words of my own.\n\n${text()}\nMore.\n`)
+  assert.deepEqual(await check(root, client(many)), [], 'text outside the markers is for people')
+  rebuild(root)
+  assert.ok(text().startsWith('Words of my own.') && text().endsWith('More.\n'))
+
+  writeFileSync(join(root, 'README.md'), text().replace('**7**', '**8**'))
+  assert.ok((await check(root, client(many))).join('\n').includes('README.md is out of date'))
+  rebuild(root)
+  assert.equal(readmeProblem(root, [], []) !== null, true)
+  assert.deepEqual(await check(root, client(many)), [])
+
+  list(root, ['o/p0'])
+  rebuild(root)
+  assert.ok(text().includes('**1** plugin is registered.'))
 })

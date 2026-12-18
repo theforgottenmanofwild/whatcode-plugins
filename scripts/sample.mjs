@@ -13,7 +13,7 @@ import { build } from '../lib/build.mjs'
 import { Gone } from '../lib/github.mjs'
 import { mergeVersions } from '../lib/versions.mjs'
 
-export const SAMPLE_LIMITS = { format: 1, maxFileBytes: 2600, maxFileEntries: 3 }
+export const SAMPLE_LIMITS = { format: 1, maxFileBytes: 3600, maxFileEntries: 3 }
 
 const manifest = (id, name, more = {}) =>
   JSON.stringify({ id, name, version: '1.0.0', api: 1, main: 'main.js', activation: ['onStartup'], ...more })

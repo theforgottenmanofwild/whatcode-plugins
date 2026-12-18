@@ -3,6 +3,7 @@
   "prefix": "wh",
   "tokens": {
     "what": ["com.theforgottenmanofwild.plugin-test"],
-    "whatcode": ["com.theforgottenmanofwild.plugin-test"]
+    "whatcode": ["com.theforgottenmanofwild.plugin-test"],
+    "when": ["com.theforgottenmanofwild.plugin-test"]
   }
 }

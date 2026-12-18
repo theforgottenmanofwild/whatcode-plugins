@@ -2,6 +2,7 @@
   "format": 1,
   "prefix": "te",
   "tokens": {
-    "test": ["com.theforgottenmanofwild.plugin-test"]
+    "test": ["com.theforgottenmanofwild.plugin-test"],
+    "tests": ["com.theforgottenmanofwild.plugin-test"]
   }
 }

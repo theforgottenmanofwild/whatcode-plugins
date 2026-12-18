@@ -6,16 +6,25 @@
   "format": 1,
   "permissions": {
     "app.override": "Replace what the app does",
+    "clipboard.read": "Read the clipboard",
+    "clipboard.write": "Copy text",
     "config.lsp": "Add language servers",
     "config.snippets": "Add snippets",
     "config.tasks": "Add project tasks",
+    "editor.complete": "Suggest words and explain names",
+    "editor.decorate": "Mark up open files",
     "editor.edit": "Change open files",
     "editor.events": "Follow what happens in the editor",
     "editor.intercept": "Stop or change actions before they happen",
+    "editor.navigate": "Open files and move around",
     "editor.read": "Read open files",
     "fs.read": "Read files",
     "fs.write": "Change files",
+    "git.read": "Read the Git history",
+    "git.write": "Commit and push",
     "net.fetch": "Use the internet",
+    "notifications.post": "Show notifications",
+    "secrets": "Keep secrets",
     "settings.read": "Read the app's settings",
     "settings.write": "Change the app's settings",
     "terminal.run": "Run commands",
@@ -28,7 +37,7 @@
   },
   "search": {
     "prefixLength": 2,
-    "prefixes": {"an":["search/an-1.json"],"ap":["search/ap-1.json"],"ca":["search/ca-1.json"],"co":["search/co-1.json"],"de":["search/de-1.json"],"do":["search/do-1.json"],"ev":["search/ev-1.json"],"ho":["search/ho-1.json"],"in":["search/in-1.json"],"it":["search/it-1.json"],"li":["search/li-1.json"],"lo":["search/lo-1.json"],"of":["search/of-1.json"],"pe":["search/pe-1.json"],"pl":["search/pl-1.json"],"re":["search/re-1.json"],"sd":["search/sd-1.json"],"se":["search/se-1.json"],"te":["search/te-1.json"],"th":["search/th-1.json"],"to":["search/to-1.json"],"us":["search/us-1.json"],"wh":["search/wh-1.json"],"wo":["search/wo-1.json"]}
+    "prefixes": {"an":["search/an-1.json"],"ap":["search/ap-1.json"],"as":["search/as-1.json"],"ca":["search/ca-1.json"],"ch":["search/ch-1.json"],"co":["search/co-1.json"],"de":["search/de-1.json"],"do":["search/do-1.json"],"ev":["search/ev-1.json"],"ho":["search/ho-1.json"],"in":["search/in-1.json"],"it":["search/it-1.json"],"li":["search/li-1.json"],"lo":["search/lo-1.json"],"of":["search/of-1.json"],"on":["search/on-1.json"],"pe":["search/pe-1.json"],"pl":["search/pl-1.json"],"re":["search/re-1.json"],"ru":["search/ru-1.json"],"sd":["search/sd-1.json"],"se":["search/se-1.json"],"te":["search/te-1.json"],"th":["search/th-1.json"],"to":["search/to-1.json"],"us":["search/us-1.json"],"wh":["search/wh-1.json"],"wo":["search/wo-1.json"],"yo":["search/yo-1.json"]}
   },
   "versions": "versions/"
 }

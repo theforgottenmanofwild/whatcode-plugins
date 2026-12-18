@@ -2,7 +2,9 @@
   "format": 1,
   "prefix": "th",
   "tokens": {
+    "that": ["com.theforgottenmanofwild.plugin-test"],
     "the": ["com.theforgottenmanofwild.plugin-test"],
-    "theforgottenmanofwild": ["com.theforgottenmanofwild.plugin-test"]
+    "theforgottenmanofwild": ["com.theforgottenmanofwild.plugin-test"],
+    "things": ["com.theforgottenmanofwild.plugin-test"]
   }
 }
